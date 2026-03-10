@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пробач мене ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+background:#ffb6c1;
+}
+
+h1{
+margin-top:80px;
+color:white;
+}
+
+button{
+font-size:22px;
+padding:15px 30px;
+border:none;
+border-radius:12px;
+margin:20px;
+cursor:pointer;
+}
+
+#yes{
+background:#4CAF50;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:absolute;
+}
+
+#counter{
+color:white;
+font-size:18px;
+}
+
+#game{
+display:none;
+}
+
+#heart{
+font-size:60px;
+position:absolute;
+cursor:pointer;
+}
+
+#win{
+display:none;
+color:white;
+margin-top:100px;
+}
+
+.floating{
+position:absolute;
+font-size:25px;
+opacity:0.7;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="start">
+
+<h1>Ти мене пробачаєш? 🥺</h1>
+
+<div id="counter">Спроб натиснути "Ні": 0</div>
+
+<button id="yes">Так ❤️</button>
+<button id="no">Ні 😈</button>
+
+</div>
+
+<div id="game">
+
+<h1>Якщо пробачаєш — злови сердечко ❤️</h1>
+
+<div id="heart">❤️</div>
+
+</div>
+
+<div id="win">
+
+<h1>УРААА 🥳</h1>
+<h2>Ти найкраща ❤️</h2>
+<h3>Обіцяю більше не сваритись 😌</h3>
+
+</div>
+
+<script>
+
+let tries=0;
+
+const noBtn=document.getElementById("no");
+const counter=document.getElementById("counter");
+
+function moveNo(){
+
+tries++;
+counter.innerText="Спроб натиснути 'Ні': "+tries;
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-120);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+const yesBtn=document.getElementById("yes");
+
+yesBtn.onclick=()=>{
+
+document.getElementById("start").style.display="none";
+document.getElementById("game").style.display="block";
+
+moveHeart();
+
+}
+
+const heart=document.getElementById("heart");
+
+function moveHeart(){
+
+let x=Math.random()*(window.innerWidth-80);
+let y=Math.random()*(window.innerHeight-80);
+
+heart.style.left=x+"px";
+heart.style.top=y+"px";
+
+}
+
+heart.onclick=win;
+heart.addEventListener("touchstart",win);
+
+function win(){
+
+document.getElementById("game").style.display="none";
+document.getElementById("win").style.display="block";
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+h.className="floating";
+
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=window.innerHeight+"px";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+h.className="floating";
+
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=window.innerHeight+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{h.remove()},6000)
+
+},800)
+
+</script>
+
+</body>
+</html>
